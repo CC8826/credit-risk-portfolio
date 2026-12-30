@@ -49,6 +49,8 @@ To see two users side by side, open a second window in Incognito mode and sign i
 
 13 tables, 2 views, 1 stored procedure and 3 triggers. See [`database/schema.sql`](database/schema.sql).
 
+**Going against the system needs a written reason.** An analyst who overrules an approve or decline, or decides a case the system refers to a person, must give at least 10 characters. The page checks it, a rule on the `applications` table checks it again, and each overrule is saved in the audit log. Updating from an older version adds the rule automatically and keeps your data.
+
 ```mermaid
 erDiagram
   users ||--o{ applications : sends
