@@ -85,6 +85,9 @@ CREATE TABLE applications (
   FOREIGN KEY (user_id)    REFERENCES users(user_id) ON DELETE RESTRICT,
   FOREIGN KEY (product_id) REFERENCES loan_products(product_id) ON DELETE RESTRICT,
   FOREIGN KEY (decided_by) REFERENCES users(user_id) ON DELETE SET NULL,
+  -- Deciding against the system, or on a referred case, needs a written reason. The database refuses it otherwise.
+  CONSTRAINT chk_decision_reason CHECK (status IN ('submitted','withdrawn') OR CHAR_LENGTH(TRIM(decision_reason)) >= 10
+    OR (system_decision = 'approve' AND status IN ('approved','accepted')) OR (system_decision = 'decline' AND status = 'declined')),
   INDEX idx_app_status (status, created_at),
   INDEX idx_app_user (user_id)
 ) ENGINE=InnoDB;
