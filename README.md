@@ -2,7 +2,7 @@
 
 By **Ahmad Raiyan Iman bin Azwan**, management information systems student.
 
-A loan management system, an online demo and four credit risk analyses, built with PHP, MySQL, JavaScript, Python and Excel on real public data.
+Two PHP and MySQL systems, an online demo and four credit risk analyses, built with PHP, MySQL, JavaScript, Python and Excel on real public data.
 
 **[Open the portfolio](https://cc8826.github.io/credit-risk-portfolio/)** | **[Try the app](https://cc8826.github.io/credit-risk-portfolio/#try)** | **[Set up KreditFlow](#3-run-kreditflow-on-your-computer)**
 
@@ -15,6 +15,7 @@ A loan management system, an online demo and four credit risk analyses, built wi
 | [Portfolio page](https://cc8826.github.io/credit-risk-portfolio/) | Interactive summary of every project | A browser |
 | [Online app](https://cc8826.github.io/credit-risk-portfolio/app/) | Loan demo with three kinds of users | A browser |
 | [KreditFlow](kreditflow) | The full system, with sign-in and a database | XAMPP |
+| [Ansur](https://github.com/CC8826/ansur) | Pay later tracker and risk monitor for students and young workers, in its own repository | XAMPP |
 | [Excel workbooks](workbooks) | Dashboard, scorecard, loan assessor and credit memo | Excel |
 
 ## How to use it
