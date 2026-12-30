@@ -1,7 +1,7 @@
 <?php
 // Database connection, sessions, security and small helpers used on every page.
 declare(strict_types=1);
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config.php'; require_once __DIR__ . '/upgrade.php';
 date_default_timezone_set('Asia/Kuala_Lumpur');
 
 // Works in any folder name under htdocs, so nothing is hard-coded.
@@ -17,7 +17,7 @@ function connect(bool $withDb = true): PDO {
         PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+08:00'",
     ]);
 }
-function db(): PDO { static $pdo; return $pdo ??= connect(); }
+function db(): PDO { static $pdo; if (!$pdo) { $pdo = connect(); upgrade($pdo); } return $pdo; }
 function q(string $sql, array $p = []): PDOStatement { $s = db()->prepare($sql); $s->execute($p); return $s; }   // every query goes through a prepared statement
 function rows(string $sql, array $p = []): array { return q($sql, $p)->fetchAll(); }
 function row(string $sql, array $p = []): ?array { return q($sql, $p)->fetch() ?: null; }
