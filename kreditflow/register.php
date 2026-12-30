@@ -1,0 +1,7 @@
+<?php
+require 'includes/core.php'; require 'includes/layout.php'; require 'includes/people.php'; if (me()) go(home()); $err = [];
+if (posted()) {
+    $n = in('full_name'); $m = mb_strtolower(in('email')); $err = check_person($n, $m); if ($x = check_password(raw('password'))) $err['password'] = $x; elseif (raw('password') !== raw('again')) $err['again'] = 'The passwords don’t match.';
+    if (!$err) { q('INSERT INTO users (full_name, email, password_hash) VALUES (?,?,?)', [$n, $m, password_hash(raw('password'), PASSWORD_DEFAULT)]); $id = (int) db()->lastInsertId(); session_regenerate_id(true); $_SESSION['uid'] = $id; me(); audit('create', 'user', $id, 'Registered'); flash('Your account is ready. Now tell us about the loan you need.'); go('my/apply.php'); }
+}
+top('Create account'); ?><div class="pan auth"><h2>Create your account</h2><p class="mut">It takes a minute.</p><form method="post"><?= csrf() . input('full_name', 'Full name', in('full_name'), $err, 'required autocomplete="name"') . input('email', 'Email', in('email'), $err, 'required autocomplete="username"', '', 'email') . input('password', 'Password', '', $err, 'required autocomplete="new-password"', 'At least 8 characters, with a letter and a number.', 'password') . input('again', 'Type the password again', '', $err, 'required autocomplete="new-password"', '', 'password') ?><button class="btn pri">Create account</button></form><p class="sm mut" style="margin:16px 0 0">Already have one? <a href="<?= url('login.php') ?>">Sign in</a></p></div><?php foot();

@@ -1,0 +1,5 @@
+<?php
+require 'includes/core.php'; require 'includes/layout.php'; need();
+if (posted()) { q(in('do') === 'clear' ? 'DELETE FROM notifications WHERE user_id = ?' : 'UPDATE notifications SET is_read = 1 WHERE user_id = ?', [uid()]); go('notifications.php'); }
+$l = paged('*', 'FROM notifications WHERE user_id = ?', [uid()], 'notification_id DESC');
+top('Notifications'); ?><section class="pan"><?php if ($l['rows']): ?><form method="post" class="row" style="margin-bottom:8px"><?= csrf() ?><button class="btn sml" name="do" value="read">Mark all as read</button><button class="btn sml danger" name="do" value="clear" data-confirm="Delete all your notifications?">Delete all</button></form><ul class="feed"><?php foreach ($l['rows'] as $r): ?><li class="<?= $r['is_read'] ? '' : 'new' ?>"><?= $r['link'] ? '<a href="' . e(url($r['link'])) . '">' . e($r['title']) . '</a>' : e($r['title']) ?><small><?= e($r['body']) ?> <?= when($r['created_at']) ?></small></li><?php endforeach ?></ul><?= pager($l) ?><?php else: ?><div class="empty"><p>Nothing yet. We’ll tell you here when something changes.</p></div><?php endif ?></section><?php foot();
